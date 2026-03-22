@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Chisguete - Pedidos de Pasta</title>
+    <link rel="icon" type="image/png" href="img/logosin.png">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            background-color: #fff;
+            display: flex;
+            width: 1000px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .left-panel {
+            width: 500px;
+            background-color: #ffffff;
+            padding: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            margin-bottom: 10px;
+        }
+
+        .brand h1 {
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #333;
+            text-transform: uppercase;
+            font-size: 1.8rem;
+        }
+
+        .brand p {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            object-fit: cover;
+        }
+
+        .right-panel {
+            width: 500px;
+            padding: 50px;
+            background-color: #fafafa;
+            border-left: 1px solid #eee;
+        }
+
+        .right-panel h2 {
+            text-align: center;
+            color: #891902;
+            margin-bottom: 5px;
+            font-size: 1.6rem;
+        }
+
+        .price-tag {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .menu-options {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .option {
+            flex: 1;
+            text-align: center;
+        }
+
+        .option img {
+            width: 100%;
+            max-width: 100px;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .option img:hover {
+            transform: scale(1.05);
+        }
+
+        .option span {
+            display: block;
+            font-size: 0.8rem;
+            color: #444;
+            font-weight: 500;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: #fff;
+            font-size: 0.9rem;
+            color: #333;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #63303d;
+        }
+
+        .btn-submit {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #990012;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #891902;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="left-panel">
+            <div class="brand">
+                <img src="img/logo.png" alt="Logo" class="logo-icon">
+                <h1>Chisguete</h1>
+                <p>Italian Food</p>
+            </div>
+            
+            <img src="img/pasta_principal.png" alt="Platillo de Pasta" class="hero-image">
+        </div>
+
+        <div class="right-panel">
+            <h2>Realiza tu pedido</h2>
+            <p class="price-tag">Todas las pastas a $185.00</p>
+
+            <div class="menu-options">
+                <div class="option">
+                    <img src="img/pasta_1.jpg" alt="Alfredo">
+                    <span>Alfredo</span>
+                </div>
+                <div class="option">
+                    <img src="img/pasta_2.png" alt="Pesto">
+                    <span>Pesto</span>
+                </div>
+                <div class="option">
+                    <img src="img/pasta_3.png" alt="Linguini">
+                    <span>Linguini</span>
+                </div>
+            </div>
+
+            <form id="miformulario">
+                <div class="input-group">
+                    <label>Pasta</label>
+                    <select id="pasta" name="tipo-pasta">
+                        <option value="alfredo">Alfredo</option>
+                        <option value="pesto">Pesto</option>
+                        <option value="linguini">Linguini</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Nombre</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Dirección</label>
+                    <input type="text" id="direccion" name="direccion" placeholder="Calle, número y colonia" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="Ej: 999 000 0000" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Enviar Pedido</button>
+            </form>
+
+            <div id="mensaje"></div>
+        </div>
+    </div>
+
+    <script>
+        const url = "https://script.google.com/macros/s/AKfycbw4QeAzL5ihFKof3bNZlwfZOZVre9Zvop-SaAHFAruacozmV3MtZXlNwjWl5g3xdNq8/exec"
+
+        document.getElementById("miformulario")
+        .addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            const datos = {
+                pasta: document.getElementById("pasta").value,
+                nombre: document.getElementById("nombre").value,
+                direccion: document.getElementById("direccion").value,
+                telefono: document.getElementById("telefono").value,
+            };
+
+            fetch(url, {
+                method: "POST", 
+                body: JSON.stringify(datos)
+            })
+
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("mensaje").innerHTML =
+                "¡Pedido enviado con éxito! Revisaremos tu orden pronto";
+                document.getElementById("miformulario").reset();
+            })
+            .catch(error => {
+                document.getElementById("mensaje").innerHTML =
+                "Error al enviar el pedido, Vuelva a intentar mas tarde";
+            });
+        
+        });
+    </script>
+</body>
+</html>
